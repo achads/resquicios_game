@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dcbpg8h2o7cyg" path="res://scenes/hud.tscn" id="4_rarhs"]
 [ext_resource type="PackedScene" uid="uid://be0u8kmjj8781" path="res://scenes/enemy.tscn" id="5_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://xu4m7in0shac" path="res://scenes/casa.tscn" id="6_c01mt"]
+[ext_resource type="Script" uid="uid://cm7emu2mrioh5" path="res://scripts/telas.gd" id="6_nxtc6"]
 
 [node name="Main" type="Node2D" unique_id=1961593776]
 
@@ -52,5 +53,8 @@ position = Vector2(-216, 82)
 
 [node name="Enemy3" parent="." unique_id=2052160539 instance=ExtResource("5_vcsgt")]
 position = Vector2(550, 550)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=983191861]
+script = ExtResource("6_nxtc6")
 
 [node name="Hud" parent="." unique_id=505252419 instance=ExtResource("4_rarhs")]
