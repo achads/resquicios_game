@@ -40,7 +40,7 @@ func _process(delta):
 	
 	var ativos = 0
 	for v in get_tree().get_nodes_in_group("vampiro"):
-		if v.estado != 0:
+		if v.efemero:
 			ativos += 1
 
 	if ativos >= limite:

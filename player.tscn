@@ -944,7 +944,7 @@ scale = Vector2(3, 3)
 polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1323592799]
-polygon = PackedVector2Array(-13, 38, -4, 37, 19, 35, 28, 24, 31, 9, 26, 1, 25, -24, 19, -36, 2, -38, -18, -37, -24, -27, -23, -2, -23, 4, -19, 6, -26, 11, -29, 17, -27, 22, -22, 29)
+polygon = PackedVector2Array(-7, 34, -5, 26, -1, 23, 4, 30, 15, 30, 23, 22, 22, 12, 15, 11, 15, 8, 20, 7, 20, -26, 12, -34, 2, -34, -17, -34, -20, -27, -20, -3, -20, 3, -15, 5, -15, 11, -22, 13, -23, 21, -19, 25, -15, 28, -13, 34)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1278277335]
 

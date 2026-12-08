@@ -18,7 +18,7 @@ position = Vector2(-367, 698)
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Abrigo/StaticBody2D" unique_id=399679749]
 position = Vector2(18, -19)
-polygon = PackedVector2Array(-16, 124, 116, 55, 116, -2, 136, -3, 134, -14, 62, -52, 60, -72, 37, -82, 23, -74, -21, -94, -95, -101, -174, -13, -153, 4, -153, 52, -119, 71, -134, 81, -79, 111, -63, 100)
+polygon = PackedVector2Array(-19, 116, 111, 52, 110, -8, 128, -7, 128, -14, 56, -50, 55, -68, 37, -77, 22, -69, -20, -89, -93, -96, -165, -16, -165, -10, -148, -1, -149, 52, -113, 71, -122, 77, -122, 84, -84, 105, -63, 95)
 
 [node name="Casa" parent="." unique_id=942918786 instance=ExtResource("6_c01mt")]
 position = Vector2(1219, -257)
@@ -28,7 +28,7 @@ position = Vector2(-1219, 257)
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Casa/StaticBody2D" unique_id=93103044]
 position = Vector2(1007, 7.625)
-polygon = PackedVector2Array(-176, 125.375, 177, 128.375, 181, 23.375, 203, 23.375, 203, -134.625, -99, -134.625, -98, -109.625, -208, -109.625, -209, 31.375, -177, 31.375)
+polygon = PackedVector2Array(-161, 106.375, -65, 106.375, -64, 110.375, 153, 110.375, 153, 82.375, 166, 81.375, 165, 6.375, 181, 5.375, 181, -99.625, -86, -99.625, -86, -80.625, -185, -79.625, -185, 16.375, -165, 16.375, -166, 35.375, -161, 36.375)
 
 [node name="Casa2" parent="." unique_id=1085114642 instance=ExtResource("6_c01mt")]
 position = Vector2(-176, -845)
@@ -38,7 +38,7 @@ position = Vector2(176, 845)
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Casa2/StaticBody2D" unique_id=2071740231]
 position = Vector2(-390, -576.75)
-polygon = PackedVector2Array(-169, 123.75, 173, 123.75, 173, 16.75, 198, 16.75, 198, -126.25, -93, -126.25, -93, -101.25, -197, -101.25, -197, 19.75, -171, 19.75)
+polygon = PackedVector2Array(-159, 102.75, -63, 102.75, -63, 107.75, 155, 106.75, 155, 78.75, 167, 78.75, 168, 3.75, 185, 3.75, 183, -104.25, -84, -104.25, -84, -84.25, -184, -85.25, -185, 13.75, -164, 12.75, -163, 32.75, -159, 33.75)
 
 [node name="Player" parent="." unique_id=1569366907 instance=ExtResource("1_elqb8")]
 z_index = 10

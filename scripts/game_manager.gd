@@ -14,7 +14,7 @@ enum Periodo { MANHA, TARDE, NOITE }
 @export var dano_fome = 2.0
 @export var fome_por_comida = 30.0
 @export var limite_mochila = 3
-@export var estacas_iniciais = 3
+@export var estacas_iniciais = 10
 @export var municao_inicial = 6
 
 var dia_atual = 1

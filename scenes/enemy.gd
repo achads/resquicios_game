@@ -23,7 +23,7 @@ const ARQ_INIMIGO = {
 }
 
 var anim = null
-var estado = Estado.DORMENTE
+var estado = Estado.ATIVO
 var jogador = null
 var gm = null
 var timer_stun = 0.0
@@ -98,13 +98,8 @@ func montar_frames():
 
 
 func mudar_periodo(novo):
-	# 0 = manha, 1 = tarde, 2 = noite
-	if novo == 2:
-		if estado == Estado.DORMENTE:
-			estado = Estado.ATIVO
-	elif novo == 0:
-		# TODO: de manha quem ta na rua devia sumir
-		estado = Estado.DORMENTE
+	if novo == 0 and efemero:
+		queue_free()
 
 	mudar_cor()
 
@@ -174,10 +169,7 @@ func atacar():
 
 
 func atordoar(de_onde):
-	# dormente nao reage a tiro
-	if estado == Estado.DORMENTE:
-		return
-
+	
 	estado = Estado.ATORDOADO
 	timer_stun = tempo_atordoado
 	empurrao = (global_position - de_onde).normalized() * forca_empurrao
