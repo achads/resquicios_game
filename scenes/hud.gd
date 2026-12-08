@@ -18,7 +18,7 @@ func _ready():
 	barra_vida = criar_barra("HP-Bar.png", "HP.png", Vector2(10, 4), Vector2(16, 16))
 	barra_fome = criar_barra("Hunger-Bar.png", "Hunger.png", Vector2(11, 6), Vector2(16, 72))
 
-	# icone da municao + quantidade
+	# icone da municao c/ quantidade
 	var tex = pegar_tex("Pistol-Bullet.png")
 	icone_bala = TextureRect.new()
 	icone_bala.texture = tex
@@ -36,12 +36,13 @@ func _ready():
 	texto_bala.position = Vector2(16 + larg * ESC + 12, 126)
 	add_child(texto_bala)
 
-	# texto fica do lado das barras
 	label.position = Vector2(260, 16)
 
-	# mochila/inventario da casa e spawner de inimigos
+	# mochila e inventario da casa e spawner de inimigos
 	add_child(load("res://scripts/inventario.gd").new())
 	add_child(load("res://scripts/spawner.gd").new())
+	
+	add_child(load("res://scripts/telas.gd").new())
 
 
 func limpar(s):

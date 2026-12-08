@@ -15,7 +15,6 @@ func _ready():
 
 
 func _process(delta):
-	# so ativa uma vez
 	if player_dentro and not usado and Input.is_action_just_pressed(interact_action):
 		ativar_ritual()
 
@@ -29,7 +28,6 @@ func entrou(body):
 		print("Entrou na área de ", shelter_id)
 
 func _unhandled_input(event):
-	# G guarda a comida da mochila no estoque
 	if player_dentro and event is InputEventKey and event.pressed and event.keycode == KEY_G:
 		var gm = get_node_or_null("/root/GameManager")
 		if gm and gm.comida > 0:

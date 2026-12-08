@@ -12,14 +12,12 @@ extends CharacterBody2D
 
 var lado_ordem = ""
 
-# pastas dos sprites (se mudar de lugar, mexe aqui)
 const PASTA_CORPO = "res://assets/player/run/"
 const PASTA_BRACO = "res://assets/player/run/arms/"
 const PASTA_BASTAO = "res://assets/player/weapons/bat/"
 const PASTA_PISTOLA = "res://assets/player/weapons/pistol/"
 const PASTA_BASTAO_ATAQUE = "res://assets/player/weapons/bat/bat_attack/"
 
-# nome da animacao -> arquivo (o numero depois de Sheet e a qtd de frames)
 const ARQ_CORPO = {
 	"run_down": "Character_down_run-Sheet6.png",
 	"run_up": "Character_up_run-Sheet6.png",
@@ -60,8 +58,6 @@ var nearby_interactable = null
 var ultima_anim = "run_down"
 var cooldown_tiro = 0.0
 
-# posicao do braco por arma e lado, somada a posicao do ArmAnim na cena
-# as folhas das armas sao recortadas, entao se ficar torto mexe aqui
 var pos_braco = {
 	"livre": {"down": Vector2(0, 0), "up": Vector2(0, 0), "right": Vector2(0, 0), "left": Vector2(0, 0)},
 	"estaca": {"down": Vector2(-3, 1), "up": Vector2(1, 1), "right": Vector2(-3, 1), "left": Vector2(3, 1)},
@@ -78,7 +74,6 @@ func _ready():
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	add_to_group("player")
 
-	# a posicao do ArmAnim na cena e a base de tudo
 	base_braco = braco.position
 	golpe_anim.scale = braco.scale
 
@@ -100,7 +95,6 @@ func achar_ataque(lado):
 		if not m.ends_with(".png"):
 			continue
 
-		# aceita varios nomes pro golpe
 		var eh_golpe = m.contains("attack") or m.contains("atack") or m.contains("hit") or m.contains("swing")
 		if not eh_golpe:
 			continue
@@ -119,19 +113,16 @@ func achar_ataque(lado):
 
 
 func montar_frames():
-	# corpo
 	var corpo = novo_frames()
 	for nome in ARQ_CORPO:
 		adicionar(corpo, nome, PASTA_CORPO + ARQ_CORPO[nome], fps_corrida, true)
 	anim.sprite_frames = corpo
 
-	# maos livres
 	var maos = novo_frames()
 	for nome in ARQ_MAOS:
 		adicionar(maos, nome, PASTA_BRACO + ARQ_MAOS[nome], fps_corrida, true)
 	frames["livre"] = maos
 
-	# bastao (correr + golpe)
 	var bastao = novo_frames()
 	for nome in ARQ_BASTAO_RUN:
 		adicionar(bastao, nome, PASTA_BASTAO + ARQ_BASTAO_RUN[nome], fps_corrida, true)
@@ -143,7 +134,6 @@ func montar_frames():
 
 	frames["estaca"] = bastao
 
-	# pistola (por enquanto so pra baixo)
 	var pistola = novo_frames()
 	for nome in ARQ_PISTOLA:
 		adicionar(pistola, nome, PASTA_PISTOLA + ARQ_PISTOLA[nome], fps_corrida, true)
@@ -157,7 +147,6 @@ func novo_frames():
 
 
 func qtd_frames(caminho):
-	# pega o numero que vem depois de "Sheet" no nome do arquivo
 	var re = RegEx.new()
 	re.compile("Sheet(\\d+)")
 	var m = re.search(caminho)
@@ -174,13 +163,11 @@ func adicionar(sf, nome, caminho, fps, repetir):
 	var tex = load(caminho)
 	var n = qtd_frames(caminho)
 	var larg = int(tex.get_width() / float(n))
-	#print(nome, ": ", n, " frames de ", larg, "x", tex.get_height())
 
 	sf.add_animation(nome)
 	sf.set_animation_speed(nome, fps)
 	sf.set_animation_loop(nome, repetir)
 
-	# corta a folha em n pedacos iguais
 	for i in n:
 		var recorte = AtlasTexture.new()
 		recorte.atlas = tex
@@ -191,13 +178,12 @@ func adicionar(sf, nome, caminho, fps, repetir):
 func equipar(nova):
 	arma = nova
 	print("equipou: ", arma)
-	# TODO: mostrar a arma equipada no hud
+	
 
 
 func _physics_process(delta):
 	cooldown_tiro -= delta
 
-	# morto nao anda
 	var gm = get_node_or_null("/root/GameManager")
 	if gm != null and not gm.jogo_rodando:
 		velocity = Vector2.ZERO
@@ -207,7 +193,6 @@ func _physics_process(delta):
 
 	var dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 
-	# wasd alem das setas
 	if Input.is_key_pressed(KEY_A):
 		dir.x -= 1.0
 	if Input.is_key_pressed(KEY_D):
@@ -227,7 +212,6 @@ func _physics_process(delta):
 	animar(dir)
 
 func ordem_braco(lado):
-	# de costas (up) a arma fica atras do corpo
 	var i = anim.get_index()
 	if lado == "up":
 		move_child(braco, i)
@@ -243,7 +227,6 @@ func _unhandled_input(event):
 		if nearby_interactable.has_method("interact"):
 			nearby_interactable.interact(self)
 
-	# R reinicia depois de morrer
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		if gm and not gm.jogo_rodando:
 			gm.reiniciar()
@@ -324,7 +307,6 @@ func atirar(gm):
 	cooldown_tiro = 0.4
 	var dir = (get_global_mouse_position() - global_position).normalized()
 
-	# vira pro lado que ta mirando
 	virar_para(dir)
 	tocar_ataque("tiro")
 
@@ -332,7 +314,6 @@ func atirar(gm):
 	var alvo = null
 	var menor = alcance_tiro + 1.0
 
-	# acha o inimigo mais perto que esta em cima da linha do tiro
 	for v in get_tree().get_nodes_in_group("vampiro"):
 		var ponto = Geometry2D.get_closest_point_to_segment(v.global_position, global_position, fim)
 		var fora = v.global_position.distance_to(ponto)
@@ -372,7 +353,6 @@ func tocar_ataque(tipo):
 	var nome = tipo + "_" + lado
 	var q = frames[arma]
 
-	# sem sprite desse ataque ainda, so faz a logica
 	if q == null or not q.has_animation(nome):
 		return
 
@@ -391,7 +371,6 @@ func fim_golpe():
 
 
 func piscar():
-	# fica vermelho um instante quando leva dano
 	modulate = Color(1, 0.3, 0.3)
 	var t = create_tween()
 	t.tween_property(self, "modulate", Color(1, 1, 1), 0.3)
@@ -414,12 +393,10 @@ func animar(dir):
 	if anim == null or anim.sprite_frames == null:
 		return
 
-	# sem sprite desse lado, nao faz nada
 	if not anim.sprite_frames.has_animation(ultima_anim):
 		return
 
 	if dir.length() <= 0.01:
-		# parado
 		anim.animation = ultima_anim
 		anim.stop()
 		anim.frame = 0
@@ -432,7 +409,6 @@ func animar(dir):
 
 
 func animar_braco():
-	# durante o ataque a animacao do golpe manda
 	if atacando:
 		return
 
@@ -442,12 +418,10 @@ func animar_braco():
 		lado_ordem = lado
 		ordem_braco(lado)
 
-	# se a arma ainda nao tem sprite desse lado, mostra as maos livres
 	var tipo = arma
 	if not frames[tipo].has_animation(ultima_anim):
 		tipo = "livre"
 
-	# nem as maos livres tem esse lado (arquivo faltando), esconde o braco
 	if not frames[tipo].has_animation(ultima_anim):
 		braco.visible = false
 		return
@@ -460,5 +434,4 @@ func animar_braco():
 	braco.position = base_braco + pos_braco[tipo][lado]
 	braco.animation = ultima_anim
 
-	# o braco nao anima sozinho, copia o frame do corpo
 	braco.frame = anim.frame

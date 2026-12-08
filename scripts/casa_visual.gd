@@ -14,7 +14,6 @@ func _ready():
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(s)
 
-	# parede da casa, o player nao atravessa
 	var corpo = StaticBody2D.new()
 	var forma = CollisionShape2D.new()
 	var ret = RectangleShape2D.new()

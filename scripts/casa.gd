@@ -3,16 +3,15 @@ extends Area2D
 const Itens = preload("res://scripts/itens.gd")
 
 @export var casa_id = "Casa_01"
-@export var alcance = 60.0   # distancia de qualquer parte da casa em que da pra revistar
+@export var alcance = 60.0 
 
-# minimo que aparece SEMPRE em cada casa
 @export var min_estacas = 4
 @export var min_comida = 3
 @export var min_cura = 1
 @export var min_municao = 7
 
 var player_dentro = false
-var itens = {}   # id -> quantidade
+var itens = {}  
 
 
 func _ready():
@@ -37,7 +36,7 @@ func soma(id, n):
 func gerar():
 	itens.clear()
 
-	# o minimo garantido
+	# renda básica universal xD
 	soma("estaca", min_estacas)
 	soma("municao", min_municao)
 	for i in min_comida:
@@ -45,7 +44,6 @@ func gerar():
 	for i in min_cura:
 		soma(Itens.CURAS.pick_random(), 1)
 
-	# extras aleatorios por cima
 	soma("estaca", randi_range(0, 2))
 	soma("municao", randi_range(0, 5))
 	for i in randi_range(0, 2):
@@ -55,7 +53,6 @@ func gerar():
 	if randi() % 2 == 0:
 		soma(Itens.CURAS.pick_random(), 1)
 
-	#print(casa_id, ": ", itens)
 
 
 func inventario():
@@ -70,11 +67,10 @@ func achar_player():
 
 
 func tocando(p):
-	# a propria area de interacao da casa
 	if overlaps_body(p):
 		return true
 
-	# qualquer parede da casa (qualquer forma) dentro de um circulo em volta do player
+	# qualquer forma de parede da casa dentro de um circulo em volta do player
 	var circulo = CircleShape2D.new()
 	circulo.radius = alcance
 

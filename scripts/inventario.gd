@@ -2,7 +2,6 @@ extends CanvasLayer
 
 const Itens = preload("res://scripts/itens.gd")
 
-# medidas do Inventory_2.png (143x91): 18 espacos de 17x17
 const LARG = 143
 const ALT = 91
 const TAM_SLOT = 17
@@ -32,7 +31,6 @@ func _ready():
 	add_to_group("inventario")
 	gm = get_node_or_null("/root/GameManager")
 
-	# escala inteira que cabe duas telas lado a lado
 	var vp = get_viewport().get_visible_rect().size
 	esc = clampi(int(minf((vp.x - ESPACO) / (LARG * 2.0), (vp.y - 120.0) / ALT)), 1, 4)
 
@@ -44,7 +42,7 @@ func _ready():
 	painel_casa = criar_painel("casa", "Casa", slots_casa)
 	painel_jogador = criar_painel("jogador", "Mochila", slots_jogador)
 
-	# soltar em qualquer parte da mochila tambem vale
+	# soltar em qualquer parte da mochila tambem rola
 	painel_jogador.set_drag_forwarding(arrastar.bind(alvo_jogador), pode_soltar.bind(alvo_jogador), soltar.bind(alvo_jogador))
 
 	info = Label.new()
@@ -53,7 +51,7 @@ func _ready():
 	info.custom_minimum_size = Vector2(LARG * esc, 0)
 	tela.add_child(info)
 
-	# dica na parte de baixo da tela (ex: "E: revistar")
+	# dica na parte de baixo da tela "E: revistar"
 	dica = Label.new()
 	dica.add_theme_font_size_override("font_size", 24)
 	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -220,7 +218,6 @@ func alternar_casa(c):
 
 
 func fechar_casa(c):
-	# o player saiu de perto da casa
 	if aberto and casa == c:
 		fechar()
 
@@ -387,7 +384,7 @@ func clique(ev, s):
 		return
 
 	if s.dono == "casa":
-		# duplo clique tambem pega (alternativa pra arrastar)
+		# duplo clique tambem pega
 		if ev.double_click:
 			pegar(s.id)
 	else:
@@ -397,7 +394,7 @@ func clique(ev, s):
 
 
 func arrastar(pos, s):
-	# so da pra arrastar o que esta na casa
+	# so da pra arrastar o que ta na casa
 	if s.dono != "casa" or s.id == "":
 		return null
 

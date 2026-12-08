@@ -12,7 +12,6 @@ enum Estado { DORMENTE, ATIVO, ATORDOADO }
 @onready var sprite = get_node_or_null("Sprite2D")
 @onready var label = get_node_or_null("RoleLabel")
 
-# sprites dos inimigos (se mudar de lugar, mexe aqui)
 const PASTA_INIMIGO = "res://assets/enemies/"
 const QTD_FRAMES = 6
 const ARQ_INIMIGO = {
@@ -36,7 +35,6 @@ var efemero = false
 func _ready():
 	add_to_group("vampiro")
 
-	# acha o AnimatedSprite2D mesmo se o nome for outro
 	for filho in get_children():
 		if filho is AnimatedSprite2D:
 			anim = filho
@@ -53,7 +51,6 @@ func _ready():
 	gm = get_node_or_null("/root/GameManager")
 	if gm:
 		gm.periodo_changed.connect(mudar_periodo)
-		# se ja comecou de noite
 		if gm.eh_noite():
 			estado = Estado.ATIVO
 
@@ -81,7 +78,6 @@ func montar_frames():
 		sf.set_animation_speed(nome, 8.0)
 		sf.set_animation_loop(nome, true)
 
-		# corta a folha em pedacos iguais
 		for i in QTD_FRAMES:
 			var recorte = AtlasTexture.new()
 			recorte.atlas = tex
@@ -90,11 +86,9 @@ func montar_frames():
 
 	anim.sprite_frames = sf
 
-	# comeca parado olhando pra baixo
 	if sf.has_animation(ultima_anim):
 		anim.animation = ultima_anim
 		anim.frame = 0
-	#print("inimigo frames: ", sf.get_animation_names())
 
 
 func mudar_periodo(novo):
@@ -124,7 +118,6 @@ func mudar_cor():
 
 
 func _physics_process(delta):
-	# sem player nao faz nada
 	if jogador == null:
 		return
 		
@@ -146,7 +139,6 @@ func _physics_process(delta):
 			atacar()
 	elif estado == Estado.ATORDOADO:
 		timer_stun -= delta
-		# o empurrao vai perdendo forca
 		empurrao = empurrao.move_toward(Vector2.ZERO, 700 * delta)
 		vel = empurrao
 		if timer_stun <= 0:
@@ -165,7 +157,6 @@ func atacar():
 		gm.levar_dano(dano)
 	if jogador.has_method("piscar"):
 		jogador.piscar()
-	#print("mordeu o player")
 
 
 func atordoar(de_onde):
@@ -182,7 +173,6 @@ func pode_estacar():
 
 func morrer():
 	print("vampiro morreu")
-	# TODO: avisar o gm pra contar os dormentes que sobraram
 	queue_free()
 
 
@@ -190,7 +180,6 @@ func animar():
 	if anim == null or anim.sprite_frames == null:
 		return
 
-	# parado
 	if velocity.length() <= 0.1:
 		anim.stop()
 		anim.frame = 0
@@ -207,7 +196,6 @@ func animar():
 		else:
 			ultima_anim = "walk_up"
 
-	# sem sprite desse lado, nao faz nada
 	if not anim.sprite_frames.has_animation(ultima_anim):
 		return
 

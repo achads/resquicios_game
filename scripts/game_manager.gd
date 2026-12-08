@@ -26,8 +26,8 @@ var itens = {}
 
 var vida = 0.0
 var fome = 0.0
-var comida = 0    # mochila
-var estoque = 0   # guardado no abrigo
+var comida = 0   
+var estoque = 0  
 var no_abrigo = false
 var estacas = 0
 var municao = 0
@@ -41,7 +41,6 @@ func _ready():
 	municao = municao_inicial
 	day_changed.emit(dia_atual)
 	periodo_changed.emit(periodo)
-	#print("tempo inicial: ", tempo_restante)
 
 
 func _process(delta):
@@ -171,7 +170,6 @@ func reiniciar():
 
 
 func inverter_papeis(abrigo, dia):
-	# so inverte uma vez
 	# TODO: ver se precisa voltar ao normal no dia seguinte
 	if papeis_invertidos:
 		return

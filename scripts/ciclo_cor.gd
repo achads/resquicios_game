@@ -31,7 +31,6 @@ func _process(delta):
 
 
 func cor_em(t):
-	# acha entre quais dois pontos o momento esta e mistura as cores
 	for i in range(1, pontos.size()):
 		var a = pontos[i - 1]
 		var b = pontos[i]
