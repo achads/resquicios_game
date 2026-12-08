@@ -1,201 +1,527 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resquício</title>
-  <style>
-    :root {
-      --bg: #0e1014;
-      --surface: #171b22;
-      --text: #f2f4f8;
-      --muted: #a3aebf;
-      --accent: #d9534f;
-      --accent-soft: rgba(217, 83, 79, 0.16);
-      --border: rgba(255, 255, 255, 0.09);
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resquícios</title>
+    <style>
+      :root {
+        --bg-void: #090c0b;
+        --bg-surface: rgba(18, 25, 22, 0.72);
+        --bg-surface-hover: rgba(25, 35, 31, 0.84);
+        --glass-border: rgba(232, 236, 234, 0.1);
+        --glass-highlight: rgba(255, 255, 255, 0.05);
+        --accent: #4d7b62;
+        --accent-bright: #75a88c;
+        --accent-glow: rgba(77, 123, 98, 0.24);
+        --text-primary: #e8ecea;
+        --text-secondary: #a2b0a9;
+        --radius-lg: 22px;
+        --radius-md: 14px;
+        --radius-sm: 8px;
+      }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem 4rem;
-    }
+      html {
+        scroll-behavior: smooth;
+      }
 
-    .wrap {
-      max-width: 940px;
-      margin: 0 auto;
-    }
+      body {
+        min-height: 100vh;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--text-primary);
+        background-color: var(--bg-void);
+        background-image:
+          radial-gradient(
+            ellipse 70% 45% at 15% 8%,
+            rgba(77, 123, 98, 0.2),
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 55% 40% at 88% 18%,
+            rgba(44, 69, 56, 0.22),
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 80% 50% at 50% 100%,
+            rgba(22, 32, 27, 0.55),
+            transparent 70%
+          );
+        line-height: 1.72;
+        padding: 36px 20px 88px;
+      }
 
-    .hero {
-      background: linear-gradient(180deg, var(--accent-soft), transparent);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-    }
+      .page {
+        max-width: 900px;
+        margin: 0 auto;
+      }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 18px;
+        margin-bottom: 24px;
+        border-radius: 999px;
+        background: rgba(16, 22, 19, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+      }
 
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.9rem);
-      line-height: 1.15;
-      margin-bottom: 0.75rem;
-    }
+      .brand {
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+        text-decoration: none;
+        padding-left: 6px;
+      }
 
-    .desc {
-      color: var(--muted);
-      max-width: 65ch;
-      margin-bottom: 1.5rem;
-    }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.88rem;
+        padding: 6px 12px;
+        border-radius: 999px;
+        transition:
+          color 0.2s ease,
+          background-color 0.2s ease;
+      }
 
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.75rem 1.2rem;
-      border-radius: 10px;
-    }
+      .nav-links a:hover {
+        color: var(--text-primary);
+        background: var(--glass-highlight);
+      }
 
-    .btn-main {
-      background: var(--accent);
-      color: #fff;
-    }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          160deg,
+          rgba(24, 34, 30, 0.78),
+          rgba(14, 19, 17, 0.82)
+        );
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--glass-border);
+        box-shadow:
+          inset 0 1px 0 var(--glass-highlight),
+          0 24px 60px rgba(0, 0, 0, 0.45);
+        border-radius: var(--radius-lg);
+        padding: 44px 40px;
+        margin-bottom: 24px;
+      }
 
-    .btn-sec {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #b4d8c4;
+        background: var(--accent-glow);
+        border: 1px solid rgba(77, 123, 98, 0.45);
+        padding: 6px 13px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
+      .status-pill::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-bright);
+        box-shadow: 0 0 10px var(--accent-bright);
+      }
 
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
+      h1 {
+        font-size: clamp(2.3rem, 5vw, 3.35rem);
+        font-weight: 750;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
 
-    .box h2 {
-      font-size: 1.05rem;
-      margin-bottom: 0.5rem;
-    }
+      .hero-lead {
+        font-size: 1.08rem;
+        color: var(--text-secondary);
+        max-width: 60ch;
+        margin-bottom: 28px;
+      }
 
-    .box p, .box li {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
 
-    ul {
-      padding-left: 1.15rem;
-    }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #f4f7f5;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border: 1px solid rgba(155, 196, 174, 0.35);
+        transition:
+          transform 0.18s ease,
+          background-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
 
-    .play-area {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
+      .btn-primary:hover {
+        background: #598c70;
+        box-shadow: 0 10px 26px rgba(77, 123, 98, 0.32);
+        transform: translateY(-1px);
+      }
 
-    .play-area h2 {
-      font-size: 1.1rem;
-      margin-bottom: 0.75rem;
-    }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-primary);
+        font-weight: 500;
+        font-size: 0.94rem;
+        text-decoration: none;
+        border: 1px solid var(--glass-border);
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease;
+      }
 
-    iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 10px;
-      background: #090b0e;
-    }
+      .btn-secondary:hover {
+        background: var(--bg-surface-hover);
+        border-color: rgba(232, 236, 234, 0.2);
+      }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 2rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header class="hero">
-      <span class="tag">Protótipo • Godot</span>
-      <h1>Resquício</h1>
-      <p class="desc">
-        Sobreviva a dias sem fim divididos entre manhã, tarde e noite. Busque mantimentos,
-        proteja seu abrigo e descubra como os vestígios do mundo antigo mudam a sua percepção.
-      </p>
-      <div class="btns">
-        <a class="btn btn-main" href="#jogar">Jogar agora</a>
-        <a class="btn btn-sec" href="https://github.com/achads/resquicios_game.git" target="_blank" rel="noopener">Repositório no GitHub</a>
-      </div>
-    </header>
+      .card {
+        background: var(--bg-surface);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--glass-border);
+        box-shadow: inset 0 1px 0 var(--glass-highlight);
+        border-radius: var(--radius-lg);
+        padding: 34px 38px;
+        margin-bottom: 20px;
+      }
 
-    <section class="grid">
-      <div class="box">
-        <h2>Sobrevivência</h2>
-        <p>
-          Gerencie fome, vida e munição em um ciclo contínuo de manhã, tarde e noite,
-          usando o abrigo para estocar recursos e se defender.
+      h2 {
+        font-size: 1.32rem;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      h2::before {
+        content: "";
+        width: 4px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--accent-bright);
+        flex-shrink: 0;
+      }
+
+      p {
+        color: var(--text-primary);
+        margin-bottom: 14px;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      .controls-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+        margin-bottom: 22px;
+      }
+
+      .control-box {
+        background: rgba(11, 15, 13, 0.55);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 15px 16px;
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .control-box:hover {
+        border-color: rgba(117, 168, 140, 0.35);
+        background: rgba(16, 23, 20, 0.72);
+      }
+
+      .keycap {
+        display: inline-block;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #c7e4d4;
+        background: var(--accent-glow);
+        border: 1px solid rgba(77, 123, 98, 0.45);
+        padding: 3px 8px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 8px;
+      }
+
+      .control-box p {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .tips-box {
+        background: rgba(11, 15, 13, 0.42);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+      }
+
+      .tips-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent-bright);
+        margin-bottom: 10px;
+      }
+
+      .tips-list {
+        list-style: none;
+        display: grid;
+        gap: 9px;
+      }
+
+      .tips-list li {
+        position: relative;
+        padding-left: 16px;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .tips-list li::before {
+        content: "›";
+        position: absolute;
+        left: 0;
+        top: -1px;
+        color: var(--accent-bright);
+        font-weight: 700;
+      }
+
+      .tips-list strong {
+        color: var(--text-primary);
+      }
+
+      @media (max-width: 680px) {
+        .topbar {
+          border-radius: 18px;
+          padding: 12px 14px;
+        }
+
+        .hero,
+        .card {
+          padding: 26px 20px;
+          border-radius: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <nav class="topbar" aria-label="Navegação principal">
+        <a href="#topo" class="brand">Resquícios</a>
+        <div class="nav-links">
+          <a href="#enredo">Enredo</a>
+          <a href="#virada">A Virada</a>
+          <a href="#como-jogar">Como Jogar</a>
+          <a href="#estado">Projeto</a>
+        </div>
+      </nav>
+
+      <header id="topo" class="hero">
+        <span class="status-pill">Projeto em Desenvolvimento</span>
+        <h1>Resquícios</h1>
+        <p class="hero-lead">
+          Um jogo de sobrevivência pós-apocalíptico sobre escassez, memória e a
+          linha tênue entre humanidade e o outro.
         </p>
-      </div>
+        <div class="hero-actions">
+          <a href="play/index.html" class="btn-primary">Jogar no Navegador</a>
+          <a href="#como-jogar" class="btn-secondary">Ver Controles</a>
+        </div>
+      </header>
 
-      <div class="box">
-        <h2>Controles</h2>
-        <ul>
-          <li><strong>WASD / Setas:</strong> Mover</li>
-          <li><strong>1 / 2 / 3:</strong> Equipar</li>
-          <li><strong>Clique Esquerdo:</strong> Atacar / atirar</li>
-          <li><strong>E:</strong> Comer</li>
-          <li><strong>Enter / Espaço:</strong> Interagir</li>
-        </ul>
-      </div>
+      <main>
+        <section id="enredo" class="card">
+          <h2>O Enredo</h2>
+          <p>
+            Em busca de uma abordagem diferente, a proposta do jogo evita
+            colocar o foco direto apenas na violência ou no combate gratuito,
+            acompanhando o tom da obra que o inspira.
+          </p>
+          <p>
+            A narrativa convida a refletir sobre a solidão e sobre como, em
+            cenários extremos, é fácil cair na desumanização do outro — e
+            questionar o que realmente define um monstro.
+          </p>
+        </section>
 
-      <div class="box">
-        <h2>Vestígios</h2>
-        <p>
-          Itens pessoais e marcas do que restou transformam aos poucos como você enxerga
-          as ameaças ao redor.
-        </p>
-      </div>
-    </section>
+        <section id="virada" class="card">
+          <h2>O Jogo e a Virada</h2>
+          <p>
+            Ambientado em um mundo pós-apocalíptico,
+            <strong>Resquícios</strong> mantém a sobrevivência no centro da
+            experiência, mas coloca o jogador diante de dilemas em que manter-se
+            vivo pode exigir decisões duras em relação ao que restou ao redor.
+          </p>
+          <p>
+            Explorar uma cidade devastada onde quase tudo tem utilidade é
+            essencial para resistir. Ao vasculhar os espaços, surgem vestígios
+            de que aquelas ruínas já guardaram vidas reais — com rotinas,
+            vínculos, histórias, nomes e rostos.
+          </p>
+          <p>
+            Com essas marcas do passado, o protagonista passa a notar traços de
+            humanidade nas criaturas que habitam o cenário e é levado a encarar
+            a própria condição: até que ponto ele é diferente daqueles seres, e
+            o quanto um ambiente inóspito também transforma quem tenta
+            sobreviver nele?
+          </p>
+        </section>
 
-    <section id="jogar" class="play-area">
-      <h2>Jogar no navegador</h2>
-      <iframe src="./play/index.html" title="Resquício Web Build" allowfullscreen></iframe>
-    </section>
+        <section id="titulo" class="card">
+          <h2>O Título</h2>
+          <p>
+            <strong>Resquícios</strong> fala tanto sobre os fragmentos de um
+            mundo irreconhecível quanto sobre aquilo que permanece dentro de
+            cada ser. A pergunta central ecoa a cada encontro: ainda existe
+            algum resquício do que um dia existiu?
+          </p>
+        </section>
 
-    <footer>
-      Resquício • Desenvolvido no Godot
-    </footer>
-  </div>
-</body>
+        <section id="como-jogar" class="card">
+          <h2>Como Jogar</h2>
+          <p>
+            Gerencie sua fome, sua vida e os recursos encontrados durante a
+            exploração enquanto os períodos do dia avançam.
+          </p>
+
+          <div class="controls-grid">
+            <div class="control-box">
+              <span class="keycap">WASD / Setas</span>
+              <p>Move o personagem pelo mapa.</p>
+            </div>
+            <div class="control-box">
+              <span class="keycap">E</span>
+              <p>Interage com casas em busca de mantimentos.</p>
+            </div>
+            <div class="control-box">
+              <span class="keycap">1 / 2 / 3</span>
+              <p>Alterna entre mãos livres, estaca e pistola.</p>
+            </div>
+            <div class="control-box">
+              <span class="keycap">Clique Esquerdo</span>
+              <p>
+                Usa a arma equipada — atira na direção do cursor ou tenta cravar
+                a estaca em um vampiro próximo.
+              </p>
+            </div>
+            <div class="control-box">
+              <span class="keycap">G</span>
+              <p>
+                Abre seu inventário onde é possível consumir os ítens clicando
+                duas vezes neles
+              </p>
+            </div>
+            <div class="control-box">
+              <span class="keycap">R</span>
+              <p>Reinicia a partida após a morte.</p>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <div class="tips-title">Dicas rápidas</div>
+            <ul class="tips-list">
+              <li>
+                <strong>Fome e vida:</strong> A fome cai com o tempo; quando
+                chega a zero, a vida passa a diminuir continuamente.
+              </li>
+              <li>
+                <strong>Ciclo do dia:</strong> O tempo avança entre manhã, tarde
+                e noite, alterando o comportamento das ameaças.
+              </li>
+              <li>
+                <strong>Combate:</strong> Vampiros podem ser atordoados com
+                tiros; apenas estacas podem eliminá-los.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="estado" class="card">
+          <h2>Estado do Projeto e Desenvolvimento</h2>
+          <p>
+            Esta versão apresenta uma base jogável de
+            <strong>Resquícios</strong> e ainda representa um projeto em
+            andamento, não um produto final. Algumas ideias e mecânicas
+            precisaram ser simplificadas ou adiadas durante esta etapa para
+            manter o núcleo funcional.
+          </p>
+          <p>
+            Durante o desenvolvimento na Godot Engine, o motor se mostrou
+            bastante ágil — especialmente no trabalho com sprites e organização
+            de cenas — apesar de desafios práticos como o alinhamento e a troca
+            dos sprites do braço conforme a arma e a direção do personagem, além
+            da distribuição de recursos pelo mapa.
+          </p>
+          <p>
+            A intenção é continuar expandindo e refinando o projeto ao longo do
+            tempo, aprofundando a exploração, os sistemas de sobrevivência e a
+            narrativa para transformá-lo em uma experiência mais completa.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
 </html>
