@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://be0u8kmjj8781"]
+
+[ext_resource type="Script" uid="uid://c6i22jl0bwg6r" path="res://scenes/enemy.gd" id="1_c4w8v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xpg5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7p1mj"]
+load_path = "res://.godot/imported/Character_down_run-Sheet6.png-05f735b7624f09c7523f93d8ae41e884.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
+atlas = SubResource("CompressedTexture2D_7p1mj")
+region = Rect2(0, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = SubResource("CompressedTexture2D_7p1mj")
+region = Rect2(13, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
+atlas = SubResource("CompressedTexture2D_7p1mj")
+region = Rect2(26, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
+atlas = SubResource("CompressedTexture2D_7p1mj")
+region = Rect2(39, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
+atlas = SubResource("CompressedTexture2D_7p1mj")
+region = Rect2(52, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
+atlas = SubResource("CompressedTexture2D_7p1mj")
+region = Rect2(65, 0, 13, 17)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_md0e3"]
+load_path = "res://.godot/imported/Character_side-left_run-Sheet6.png-8ecd6fc703f0bb1ed1f519f4d590c8da.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
+atlas = SubResource("CompressedTexture2D_md0e3")
+region = Rect2(0, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shcg2"]
+atlas = SubResource("CompressedTexture2D_md0e3")
+region = Rect2(14, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ile5s"]
+atlas = SubResource("CompressedTexture2D_md0e3")
+region = Rect2(28, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x4g4"]
+atlas = SubResource("CompressedTexture2D_md0e3")
+region = Rect2(42, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pwtc"]
+atlas = SubResource("CompressedTexture2D_md0e3")
+region = Rect2(56, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rogs8"]
+atlas = SubResource("CompressedTexture2D_md0e3")
+region = Rect2(70, 0, 14, 17)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4ra3w"]
+load_path = "res://.godot/imported/Character_side_run-Sheet6.png-781213b6511ca6293127fb5169724e44.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrm80"]
+atlas = SubResource("CompressedTexture2D_4ra3w")
+region = Rect2(0, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6awcb"]
+atlas = SubResource("CompressedTexture2D_4ra3w")
+region = Rect2(14, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
+atlas = SubResource("CompressedTexture2D_4ra3w")
+region = Rect2(28, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4rgx"]
+atlas = SubResource("CompressedTexture2D_4ra3w")
+region = Rect2(42, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mchx"]
+atlas = SubResource("CompressedTexture2D_4ra3w")
+region = Rect2(56, 0, 14, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3vcr"]
+atlas = SubResource("CompressedTexture2D_4ra3w")
+region = Rect2(70, 0, 14, 17)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5uy6h"]
+load_path = "res://.godot/imported/Character_up_run-Sheet6.png-766bc23c97fbe2eaaa1ab3f7f0a18219.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaulx"]
+atlas = SubResource("CompressedTexture2D_5uy6h")
+region = Rect2(0, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f82d"]
+atlas = SubResource("CompressedTexture2D_5uy6h")
+region = Rect2(13, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lioqc"]
+atlas = SubResource("CompressedTexture2D_5uy6h")
+region = Rect2(26, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lg75"]
+atlas = SubResource("CompressedTexture2D_5uy6h")
+region = Rect2(39, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsnsy"]
+atlas = SubResource("CompressedTexture2D_5uy6h")
+region = Rect2(52, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thsr5"]
+atlas = SubResource("CompressedTexture2D_5uy6h")
+region = Rect2(65, 0, 13, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6xpg5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qclf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8i8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otmr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtq4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0cyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0wcc")
+}],
+"loop": 1,
+"name": &"vampire_walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1ycm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shcg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ile5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1x4g4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pwtc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rogs8")
+}],
+"loop": 1,
+"name": &"vampire_walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrm80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6awcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjec0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4rgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mchx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3vcr")
+}],
+"loop": 1,
+"name": &"vampire_walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaulx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f82d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lioqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lg75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsnsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thsr5")
+}],
+"loop": 1,
+"name": &"vampire_walk_up",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=107603799]
+script = ExtResource("1_c4w8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=439761600]
+shape = SubResource("RectangleShape2D_6xpg5")
+
+[node name="RoleLabel" type="Label" parent="." unique_id=958752615]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Montro"
+horizontal_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1191397737]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_6xpg5")
+animation = &"vampire_walk_right"

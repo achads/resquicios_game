@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://daufxfdikytng"]
+
+[ext_resource type="Script" uid="uid://bbtw1jtsjp6aa" path="res://scripts/shelter.gd" id="1_en2vt"]
+[ext_resource type="Texture2D" uid="uid://cwvf6aonekj50" path="res://assets/House/house_intact.png" id="2_38xmi"]
+
+[node name="Shelter" type="Area2D" unique_id=1333451757]
+script = ExtResource("1_en2vt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1769539921]
+visible = false
+offset_left = -39.0
+offset_top = -33.0
+offset_right = 39.0
+offset_bottom = 33.0
+color = Color(1, 0.99215686, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=173119495]
+texture = ExtResource("2_38xmi")

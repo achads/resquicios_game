@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dxk3vhipqsl03"]
+
+[ext_resource type="PackedScene" uid="uid://bkxdahvpxeog7" path="res://player.tscn" id="1_elqb8"]
+[ext_resource type="PackedScene" uid="uid://bjosupe5mfdeu" path="res://terrain/terrain_manager.tscn" id="1_rvslj"]
+[ext_resource type="PackedScene" uid="uid://daufxfdikytng" path="res://scenes/shelter.tscn" id="3_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://dcbpg8h2o7cyg" path="res://scenes/hud.tscn" id="4_rarhs"]
+[ext_resource type="PackedScene" uid="uid://be0u8kmjj8781" path="res://scenes/enemy.tscn" id="5_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://xu4m7in0shac" path="res://scenes/casa.tscn" id="6_c01mt"]
+
+[node name="Main" type="Node2D" unique_id=1961593776]
+
+[node name="TerrainManager" parent="." unique_id=1015361979 instance=ExtResource("1_rvslj")]
+
+[node name="Abrigo" parent="." unique_id=1167582974 instance=ExtResource("3_0bbpv")]
+position = Vector2(-367, 698)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Abrigo" unique_id=1030138583]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Abrigo/StaticBody2D" unique_id=399679749]
+position = Vector2(18, -19)
+polygon = PackedVector2Array(-16, 124, 116, 55, 116, -2, 136, -3, 134, -14, 62, -52, 60, -72, 37, -82, 23, -74, -21, -94, -95, -101, -174, -13, -153, 4, -153, 52, -119, 71, -134, 81, -79, 111, -63, 100)
+
+[node name="Casa" parent="." unique_id=942918786 instance=ExtResource("6_c01mt")]
+position = Vector2(1219, -257)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Casa" unique_id=1452427027]
+position = Vector2(-1219, 257)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Casa/StaticBody2D" unique_id=93103044]
+position = Vector2(1007, 7.625)
+polygon = PackedVector2Array(-176, 125.375, 177, 128.375, 181, 23.375, 203, 23.375, 203, -134.625, -99, -134.625, -98, -109.625, -208, -109.625, -209, 31.375, -177, 31.375)
+
+[node name="Casa2" parent="." unique_id=1085114642 instance=ExtResource("6_c01mt")]
+position = Vector2(-176, -845)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Casa2" unique_id=277351167]
+position = Vector2(176, 845)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Casa2/StaticBody2D" unique_id=2071740231]
+position = Vector2(-390, -576.75)
+polygon = PackedVector2Array(-169, 123.75, 173, 123.75, 173, 16.75, 198, 16.75, 198, -126.25, -93, -126.25, -93, -101.25, -197, -101.25, -197, 19.75, -171, 19.75)
+
+[node name="Player" parent="." unique_id=1569366907 instance=ExtResource("1_elqb8")]
+z_index = 10
+position = Vector2(-86, 569)
+
+[node name="Enemy" parent="." unique_id=107603799 instance=ExtResource("5_vcsgt")]
+position = Vector2(543, 24)
+
+[node name="Enemy2" parent="." unique_id=459692742 instance=ExtResource("5_vcsgt")]
+position = Vector2(-216, 82)
+
+[node name="Enemy3" parent="." unique_id=2052160539 instance=ExtResource("5_vcsgt")]
+position = Vector2(550, 550)
+
+[node name="Hud" parent="." unique_id=505252419 instance=ExtResource("4_rarhs")]

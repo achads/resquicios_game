@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dcbpg8h2o7cyg"]
+
+[ext_resource type="Script" uid="uid://dary27kn427gj" path="res://scenes/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://nhxw58vsxh4" path="res://assets/hud/Hunger.png" id="2_oo0fn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ysmq"]
+atlas = ExtResource("2_oo0fn")
+region = Rect2(0, 0, 37, 2)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6xpg5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ysmq")
+}],
+"loop": 1,
+"name": &"Hunger-Bar",
+"speed": 5.0
+}]
+
+[node name="Hud" type="CanvasLayer" unique_id=505252419]
+script = ExtResource("1_ahhtf")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=176128270]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HP" type="Sprite2D" parent="." unique_id=1064081991]
+
+[node name="HP_Bar" type="Sprite2D" parent="." unique_id=1305987450]
+
+[node name="Hunger_Bar" type="Sprite2D" parent="." unique_id=632269948]
+
+[node name="Hunger" type="AnimatedSprite2D" parent="." unique_id=580674292]
+sprite_frames = SubResource("SpriteFrames_6xpg5")
+animation = &"Hunger-Bar"

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://xu4m7in0shac"]
+
+[ext_resource type="Script" uid="uid://bn3aui6i8ph2a" path="res://scripts/casa.gd" id="1_16s4k"]
+[ext_resource type="Texture2D" uid="uid://jj5gkwnynjoo" path="res://assets/House/gas_station.png" id="2_l7c5q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xpg5"]
+
+[node name="Casa" type="Area2D" unique_id=942918786]
+script = ExtResource("1_16s4k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1758391309]
+position = Vector2(-200, 200)
+shape = SubResource("RectangleShape2D_6xpg5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1012417353]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 1, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=272084500]
+position = Vector2(-200, 200)
+scale = Vector2(4, 4)
+texture = ExtResource("2_l7c5q")
